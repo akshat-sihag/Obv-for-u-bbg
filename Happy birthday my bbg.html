@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #fff0f5, #fde2e4);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-weight: 400;
+      margin-top: 0;
+    }
+
+    .heart {
+      font-size: 2rem;
+      animation: float 2s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 40px 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 15px;
+      opacity: 0;
+      animation: fadeIn 1.2s forwards;
+    }
+
+    .gallery img:nth-child(1) { animation-delay: 0.2s; }
+    .gallery img:nth-child(2) { animation-delay: 0.5s; }
+    .gallery img:nth-child(3) { animation-delay: 0.8s; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .letter {
+      text-align: left;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* Countdown screen */
+    #countdownScreen {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Heart rain */
+    .heart-rain {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="countdownScreen" class="container">
+    <h1>Something special is waiting… 🎁</h1>
+    <h2>Opening at 12:00 AM 💖</h2>
+    <h1 id="countdownTimer">⏳</h1>
+  </div>
+
+  <div class="container" id="mainContent" style="display:none;">
+    <h1>Happiestttttt Birthdayyyyy, Daskhuuuuu 💖</h1>
+    <h2>Just to let you know that you make my life brighter just by existing.  
+      I LOVE YOUUU FR 😭😭</h2>
+
+    <div class="heart">💗</div>
+
+    <div class="card">
+      <h2>Us ✨</h2>
+      <p>
+        I know our meeting was verryyyyy casual (stalker kahi ki 😭),
+        but I’m so grateful you exist in my life.  
+        I really wish we met earlier. Yeah so bout our star like wow, meri ex ki bestfriend ki bhen followed me to stalk me lol 😭🙏, like kiska hi start hoga aaisa 2 random ass ppl jisme se ek stalker h dusre ko lagta h random hi h, stars talking and within like 2-3 din the boy goons to the gilr dayummmm. Then the girl gets blocked by the boy who was forced to do so cuz his ex said so😭, uske baad girl gets unblocked in sep ig? whatever but now the bond feels magical, unbreakable, and wayyyy more stronger than before, I hope we always stay like ts(gf bf bhi chalega), for ever and ever and ever, love ya MOMMY 💋
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Our Memories 📸</h2>
+      <div class="gallery">
+        <img src="file_0000000029bc72099b486ae2dadd274d.jpg">
+        <img src="file_0000000069247209819d635ef44fd5e4.jpg">
+        <img src="file_000000002bd472068447abf6e7ad2e32.jpg">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>A Letter For You (be grateful bitch) 💌</h2>
+      <div class="letter">
+        <p>
+          A verryyy happy birthday to the person who knows me way better than most
+          people around me—even though it’s still like 30% or smthn 😭.
+        </p>
+
+        <p>
+          You’ve seen me at my worst (which is currently going on), and ig
+          uk that I’m a mad man trying not to fall in love again (especially with you lol),
+          you’ve celebrated me at my best shayad 😭,
+          and stayed through everything in between.
+          Thank you, bbg.
+        </p>
+
+        <p>
+          You’re not just my bestfriend — you’re my love, my safe place,
+          my comfort, my constant.
+          I love you, and I genuinely hope you feel the same for me too 😭.
+        </p>
+
+        <p>
+          I love you more than words, today and always, and I'm yourss I hope that u are mine too 😭😭 (words of affermation). 💖
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      Made with love, just for you.  
+      Yours only — Akshu 💋🌷
+    </footer>
+  </div>
+
+  <script>
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart-rain";
+        heart.innerText = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, 400);
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const midnight = new Date();
+      midnight.setHours(24, 0, 0, 0);
+
+      const diff = midnight - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdownScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        startHearts();
+        return;
+      }
+
+      const h = Math.floor(diff / (1000 * 60 * 60));
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdownTimer").innerText =
+        `${h}h ${m}m ${s}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #fff0f5, #fde2e4);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-weight: 400;
+      margin-top: 0;
+    }
+
+    .heart {
+      font-size: 2rem;
+      animation: float 2s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 40px 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 15px;
+      opacity: 0;
+      animation: fadeIn 1.2s forwards;
+    }
+
+    .gallery img:nth-child(1) { animation-delay: 0.2s; }
+    .gallery img:nth-child(2) { animation-delay: 0.5s; }
+    .gallery img:nth-child(3) { animation-delay: 0.8s; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .letter {
+      text-align: left;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* Countdown screen */
+    #countdownScreen {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Heart rain */
+    .heart-rain {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="countdownScreen" class="container">
+    <h1>Something special is waiting… 🎁</h1>
+    <h2>Opening at 12:00 AM 💖</h2>
+    <h1 id="countdownTimer">⏳</h1>
+  </div>
+
+  <div class="container" id="mainContent" style="display:none;">
+    <h1>Happiestttttt Birthdayyyyy, Daskhuuuuu 💖</h1>
+    <h2>Just to let you know that you make my life brighter just by existing.  
+      I LOVE YOUUU FR 😭😭</h2>
+
+    <div class="heart">💗</div>
+
+    <div class="card">
+      <h2>Us ✨</h2>
+      <p>
+        I know our meeting was verryyyyy casual (stalker kahi ki 😭),
+        but I’m so grateful you exist in my life.  
+        I really wish we met earlier. Yeah so bout our star like wow, meri ex ki bestfriend ki bhen followed me to stalk me lol 😭🙏, like kiska hi start hoga aaisa 2 random ass ppl jisme se ek stalker h dusre ko lagta h random hi h, stars talking and within like 2-3 din the boy goons to the gilr dayummmm. Then the girl gets blocked by the boy who was forced to do so cuz his ex said so😭, uske baad girl gets unblocked in sep ig? whatever but now the bond feels magical, unbreakable, and wayyyy more stronger than before, I hope we always stay like ts(gf bf bhi chalega), for ever and ever and ever, love ya MOMMY 💋
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Our Memories 📸</h2>
+      <div class="gallery">
+        <img src="file_0000000029bc72099b486ae2dadd274d.jpg">
+        <img src="file_0000000069247209819d635ef44fd5e4.jpg">
+        <img src="file_000000002bd472068447abf6e7ad2e32.jpg">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>A Letter For You (be grateful bitch) 💌</h2>
+      <div class="letter">
+        <p>
+          A verryyy happy birthday to the person who knows me way better than most
+          people around me—even though it’s still like 30% or smthn 😭.
+        </p>
+
+        <p>
+          You’ve seen me at my worst (which is currently going on), and ig
+          uk that I’m a mad man trying not to fall in love again (especially with you lol),
+          you’ve celebrated me at my best shayad 😭,
+          and stayed through everything in between.
+          Thank you, bbg.
+        </p>
+
+        <p>
+          You’re not just my bestfriend — you’re my love, my safe place,
+          my comfort, my constant.
+          I love you, and I genuinely hope you feel the same for me too 😭.
+        </p>
+
+        <p>
+          I love you more than words, today and always, and I'm yourss I hope that u are mine too 😭😭 (words of affermation). 💖
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      Made with love, just for you.  
+      Yours only — Akshu 💋🌷
+    </footer>
+  </div>
+
+  <script>
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart-rain";
+        heart.innerText = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, 400);
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const midnight = new Date();
+      midnight.setHours(24, 0, 0, 0);
+
+      const diff = midnight - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdownScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        startHearts();
+        return;
+      }
+
+      const h = Math.floor(diff / (1000 * 60 * 60));
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdownTimer").innerText =
+        `${h}h ${m}m ${s}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #fff0f5, #fde2e4);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-weight: 400;
+      margin-top: 0;
+    }
+
+    .heart {
+      font-size: 2rem;
+      animation: float 2s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 40px 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 15px;
+      opacity: 0;
+      animation: fadeIn 1.2s forwards;
+    }
+
+    .gallery img:nth-child(1) { animation-delay: 0.2s; }
+    .gallery img:nth-child(2) { animation-delay: 0.5s; }
+    .gallery img:nth-child(3) { animation-delay: 0.8s; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .letter {
+      text-align: left;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* Countdown screen */
+    #countdownScreen {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Heart rain */
+    .heart-rain {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="countdownScreen" class="container">
+    <h1>Something special is waiting… 🎁</h1>
+    <h2>Opening at 12:00 AM 💖</h2>
+    <h1 id="countdownTimer">⏳</h1>
+  </div>
+
+  <div class="container" id="mainContent" style="display:none;">
+    <h1>Happiestttttt Birthdayyyyy, Daskhuuuuu 💖</h1>
+    <h2>Just to let you know that you make my life brighter just by existing.  
+      I LOVE YOUUU FR 😭😭</h2>
+
+    <div class="heart">💗</div>
+
+    <div class="card">
+      <h2>Us ✨</h2>
+      <p>
+        I know our meeting was verryyyyy casual (stalker kahi ki 😭),
+        but I’m so grateful you exist in my life.  
+        I really wish we met earlier. Yeah so bout our star like wow, meri ex ki bestfriend ki bhen followed me to stalk me lol 😭🙏, like kiska hi start hoga aaisa 2 random ass ppl jisme se ek stalker h dusre ko lagta h random hi h, stars talking and within like 2-3 din the boy goons to the gilr dayummmm. Then the girl gets blocked by the boy who was forced to do so cuz his ex said so😭, uske baad girl gets unblocked in sep ig? whatever but now the bond feels magical, unbreakable, and wayyyy more stronger than before, I hope we always stay like ts(gf bf bhi chalega), for ever and ever and ever, love ya MOMMY 💋
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Our Memories 📸</h2>
+      <div class="gallery">
+        <img src="file_0000000029bc72099b486ae2dadd274d.jpg">
+        <img src="file_0000000069247209819d635ef44fd5e4.jpg">
+        <img src="file_000000002bd472068447abf6e7ad2e32.jpg">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>A Letter For You (be grateful bitch) 💌</h2>
+      <div class="letter">
+        <p>
+          A verryyy happy birthday to the person who knows me way better than most
+          people around me—even though it’s still like 30% or smthn 😭.
+        </p>
+
+        <p>
+          You’ve seen me at my worst (which is currently going on), and ig
+          uk that I’m a mad man trying not to fall in love again (especially with you lol),
+          you’ve celebrated me at my best shayad 😭,
+          and stayed through everything in between.
+          Thank you, bbg.
+        </p>
+
+        <p>
+          You’re not just my bestfriend — you’re my love, my safe place,
+          my comfort, my constant.
+          I love you, and I genuinely hope you feel the same for me too 😭.
+        </p>
+
+        <p>
+          I love you more than words, today and always, and I'm yourss I hope that u are mine too 😭😭 (words of affermation). 💖
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      Made with love, just for you.  
+      Yours only — Akshu 💋🌷
+    </footer>
+  </div>
+
+  <script>
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart-rain";
+        heart.innerText = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, 400);
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const midnight = new Date();
+      midnight.setHours(24, 0, 0, 0);
+
+      const diff = midnight - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdownScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        startHearts();
+        return;
+      }
+
+      const h = Math.floor(diff / (1000 * 60 * 60));
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdownTimer").innerText =
+        `${h}h ${m}m ${s}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>
